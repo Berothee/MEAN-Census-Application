@@ -1,0 +1,138 @@
+<header>
+  <h1>Census Management System</h1>
+</header>
+
+<main class="container">
+
+  <p class="message" *ngIf="message">
+    {{ message }}
+  </p>
+
+  <!-- Census Records List -->
+
+  <section *ngIf="!showForm">
+
+    <h2>Census Records</h2>
+
+    <button class="green" (click)="addRecord()">
+      Add New Census
+    </button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Census Taker's Name</th>
+          <th>Number of People</th>
+          <th>State</th>
+          <th>City</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let record of records">
+
+          <td>{{ record.year }}</td>
+          <td>{{ record.censusTaker }}</td>
+          <td>{{ record.people }}</td>
+          <td>{{ record.state }}</td>
+          <td>{{ record.city }}</td>
+
+          <td>
+            <button class="blue"
+              (click)="editRecord(record)">
+              Edit
+            </button>
+
+            <button class="red"
+              (click)="deleteRecord(record._id!)">
+              Delete
+            </button>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="records.length === 0">
+      No Census records found. Add a new record to begin.
+    </p>
+
+  </section>
+
+  <!-- Add and Update Census Form -->
+
+  <section class="form-container" *ngIf="showForm">
+
+    <h2>
+      {{ editing ? 'Update Census' : 'Add New Census' }}
+    </h2>
+
+    <form #censusForm="ngForm"
+          (ngSubmit)="saveRecord()">
+
+      <label>Address</label>
+      <input type="text"
+        name="address"
+        [(ngModel)]="census.address"
+        required>
+
+      <label>City</label>
+      <input type="text"
+        name="city"
+        [(ngModel)]="census.city"
+        required>
+
+      <label>State</label>
+      <input type="text"
+        name="state"
+        [(ngModel)]="census.state"
+        maxlength="2"
+        required>
+
+      <label>Zip</label>
+      <input type="text"
+        name="zip"
+        [(ngModel)]="census.zip"
+        pattern="[0-9]{5}"
+        maxlength="5"
+        required>
+
+      <label>Number of People at Address</label>
+      <input type="number"
+        name="people"
+        [(ngModel)]="census.people"
+        min="1"
+        required>
+
+      <label>Year</label>
+      <input type="number"
+        name="year"
+        [(ngModel)]="census.year"
+        min="1790"
+        required>
+
+      <label>Census Taker</label>
+      <input type="text"
+        name="censusTaker"
+        [(ngModel)]="census.censusTaker"
+        required>
+
+      <button type="submit"
+        class="green"
+        [disabled]="censusForm.invalid">
+        {{ editing ? 'Update' : 'Save' }}
+      </button>
+
+      <button type="button"
+        class="gray"
+        (click)="cancel()">
+        Cancel
+      </button>
+
+    </form>
+
+  </section>
+
+</main>
